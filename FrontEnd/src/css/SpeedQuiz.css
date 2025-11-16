@@ -1,0 +1,317 @@
+/* --- 기본 레이아웃 (SongGame과 동일) --- */
+.speed-quiz-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    background-color: #e0f7ff;
+    min-height: 100vh;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+h3, h4 {
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.game-control-pane {
+    flex: 3;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.round-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.round-header h3 {
+    margin-bottom: 0;
+}
+
+.score-pane-wrapper {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+}
+
+/* --- 스피드 퀴즈 전용 스타일 --- */
+.word-display-box {
+    flex-grow: 1; /* 남은 공간을 모두 차지 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    padding: 40px;
+    position: relative;
+    min-height: 400px; /* 최소 높이 */
+}
+
+.word-theme-tag {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    padding: 8px 15px;
+    background-color: #e0f0ff;
+    color: #1976d2;
+    font-weight: bold;
+    border-radius: 20px;
+    font-size: 1rem;
+}
+
+.current-word {
+    font-size: 6rem;
+    font-weight: 900;
+    color: #333;
+    margin: 0;
+    text-align: center;
+}
+
+/* 컨트롤 영역 */
+.quiz-controls-area {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.host-quiz-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    position: relative;
+}
+
+.quiz-btn {
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.quiz-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.quiz-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.correct-btn {
+    background-color: #28a745;
+    color: white;
+}
+.correct-btn:hover:not(:disabled) { background-color: #218838; }
+
+.skip-btn {
+    background-color: #ffc107;
+    color: #333;
+}
+.skip-btn:hover:not(:disabled) { background-color: #e0a800; }
+
+.skip-request-indicator {
+    position: absolute;
+    bottom: -25px; /* 버튼 영역 바깥 아래 */
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e74c3c;
+    font-size: 1.2rem;
+    font-weight: bold;
+    animation: blink 1s infinite;
+}
+
+.player-quiz-controls {
+    display: flex;
+}
+.skip-request-btn {
+    flex-grow: 1;
+    background-color: #7f8c8d;
+    color: white;
+}
+.skip-request-btn:hover:not(:disabled) { background-color: #525e5f; }
+.skip-request-btn:disabled { background-color: #95a5a6; }
+
+
+/* --- 설정 모달 (SongGame과 동일) --- */
+.song-game-setup-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.song-game-setup-container.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+.setup-panel {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+}
+.setup-panel.modal-content {
+    animation: fadeIn 0.3s ease-out;
+}
+.setup-panel h2 {
+    color: #1976d2;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+.setup-info {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+.setting-group-modal {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+.setting-group-modal label {
+    font-weight: bold;
+    color: #333;
+}
+.input-with-buttons {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    align-items: center;
+}
+.input-with-buttons input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #c0d9e7;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1rem;
+}
+.input-with-buttons button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: #1976d2;
+    color: white;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.input-with-buttons button:hover {
+    background-color: #1565c0;
+}
+.setup-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.setup-actions button {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.setup-actions .start-game-btn {
+    background-color: #28a745;
+    color: white;
+    flex-grow: 1;
+}
+.setup-actions .start-game-btn:hover {
+    background-color: #218838;
+}
+.setup-actions .cancel-btn {
+    background-color: #95a5a6;
+    color: white;
+}
+.setup-actions .cancel-btn:hover {
+    background-color: #7f8c8d;
+}
+.toggle-button-group {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 8px;
+    width: 100%;
+    justify-content: flex-start;
+}
+.toggle-button {
+    padding: 8px 12px;
+    border: 1px solid #c0d9e7;
+    border-radius: 6px;
+    background-color: white;
+    color: #667e8a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-grow: 1; 
+    min-width: 80px; 
+}
+.toggle-button:hover:not(.active) {
+    background-color: #f0f0f0; 
+    color: #333;
+    border-color: #a7d9f2;
+}
+.toggle-button.active {
+    background-color: #1976d2;
+    color: white;
+    border-color: #1976d2;
+    box-shadow: 0 2px 4px rgba(25, 118, 210, 0.3);
+    transform: scale(1.02); 
+}
+.toggle-button.active:hover {
+    box-shadow: 0 4px 10px rgba(25, 118, 210, 0.5);
+    filter: brightness(1.1);
+}
+.game-settings-btn {
+    padding: 10px 15px;
+    background-color: #7f8c8d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 50;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+}
+.game-settings-btn:hover {
+    background-color: #525e5f;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}

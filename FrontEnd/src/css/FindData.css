@@ -1,0 +1,153 @@
+/* 푸터가 있는 페이지 전체 레이아웃 */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #e0f7ff;
+    margin: 0;
+    padding: 0;
+    /* 페이지 전체를 flexbox로 만들어 콘텐츠가 짧아도 푸터가 하단에 붙도록 함 */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 탭이 있는 전체 컨테이너 */
+.find-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 500px;
+    max-width: 90%;
+    padding: 40px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin: auto;
+}
+
+/* 페이지 제목 */
+.find-container h2 {
+    font-size: 2.2rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* 탭 메뉴 */
+.tab-menu {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    background-color: #f0f8ff;
+    border-radius: 15px;
+    padding: 5px;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #667e8a;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.tab-btn.active {
+    background-color: #1976d2;
+    color: white;
+    box-shadow: 0 4px 10px rgba(25, 118, 210, 0.2);
+}
+
+.tab-content {
+    display: none;
+    width: 100%;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* 설명 텍스트 */
+.tab-content p {
+    font-size: 0.95rem;
+    color: #667e8a;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    text-align: center; /* 텍스트 중앙 정렬 */
+    max-width: 450px; /* 입력 필드와 너비 맞추기 */
+}
+
+/* 입력 필드 */
+.find-container input {
+    width: 450px; /* 로그인 페이지와 동일하게 고정 너비 지정 */
+    max-width: 100%; /* 부모 컨테이너(tab-content) 너비를 넘지 않도록 설정 */
+    padding: 15px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 1px solid #c0d9e7;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.find-container input:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+}
+
+/* 메인 버튼 */
+.primary-btn {
+    width: 450px; /* 로그인 페이지와 동일한 너비로 설정 */
+    max-width: 100%; /* 부모 컨테이너(tab-content) 너비를 넘지 않도록 설정 */
+    background-color: #1976d2;
+    color: white;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(25, 118, 210, 0.2);
+}
+
+.primary-btn:hover {
+    background-color: #125ca1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(25, 118, 210, 0.3);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(25, 118, 210, 0.2);
+}
+
+/* 링크 스타일 */
+.link-group {
+    margin-top: 25px;
+}
+
+.link-text {
+    color: #667e8a;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s, text-decoration 0.2s;
+}
+
+.link-text:hover {
+    color: #1976d2;
+    text-decoration: underline;
+}
+
+/* 모바일 화면 조정 */
+@media (max-width: 600px) {
+    .find-container {
+        padding: 20px;
+    }
+}

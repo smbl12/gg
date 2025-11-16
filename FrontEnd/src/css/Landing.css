@@ -1,0 +1,186 @@
+.landing-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    background-color: #e0f7ff;
+    height: 85vh; /* 부모 높이가 없으므로 화면 전체 높이 사용 */
+}
+
+.landing-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: clamp(250px, 45%, 600px); /* 반응형을 위한 유동적인 너비 */
+    height: 400px;
+    padding: 20px;
+    background-color: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.landing-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.button-image {
+    width: 100%;
+    height: 60%;
+    background-color: #2196f3;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.button-text {
+    flex-grow: 1; /* flex: 1;과 동일 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #333;
+    padding: 10px;
+}
+
+/* Modal Overlay (공통) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+/* Modal Content (공통) */
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    position: relative;
+    width: 400px;
+    text-align: center;
+}
+
+/* 선택/참가 모달 전용 스타일 */
+.choice-modal-content {
+    padding: 40px 30px;
+    /* 🚨 수정: 내부 요소가 100% 너비를 차지하도록 text-align: left를 추가할 수 있지만, 
+    현재는 중앙 정렬된 제목/본문이 있으므로 유지 */
+}
+
+.choice-modal-content h2 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 25px;
+}
+
+.choice-modal-content p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* 🆕 버튼/인풋 그룹 컨테이너 (JoinRoomModal 내부) */
+.join-form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%; /* 부모 너비를 가득 채우도록 */
+}
+
+/* 선택 버튼 그룹 */
+.choice-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.create-choice-btn, .join-choice-btn, .join-input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.create-choice-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.create-choice-btn:hover {
+    background-color: #218838;
+}
+
+.join-choice-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.join-choice-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 참가 모달 입력 필드 */
+.join-input {
+    /* 🚨 수정: 인풋 필드는 100% 너비, 텍스트 중앙 정렬 유지 */
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background-color: #f7f7f7;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    /* margin-bottom: 15px; // join-form-group의 gap으로 대체 */
+    box-sizing: border-box;
+}
+
+/* 닫기 버튼 스타일 재사용 */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #888;
+}
+
+/* primary-btn 스타일 (참가하기 버튼) */
+.primary-btn {
+    /* 🚨 최종 수정: 너비를 100%로 설정하여 부모(join-form-group)를 채웁니다. */
+    width: 100%; 
+    background-color: #1976d2;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px; /* 통일성을 위해 8px로 변경 */
+    font-size: 1.1rem; /* 통일성을 위해 1.1rem으로 변경 */
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+/* primary-btn 호버 효과 유지 */
+.primary-btn:hover {
+    background-color: #125ca1;
+    transform: translateY(-2px);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}

@@ -1,0 +1,133 @@
+/* 컨테이너 */
+.signup-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 90vh;
+  background-color: #e0f7ff; /* 하늘색 테마 */
+  gap: 15px;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* 제목 */
+.signup-container h2 {
+  font-size: 2.2rem;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* 모든 입력창 (공통 스타일) */
+.signup-container input {
+  width: 450px;
+  max-width: 90%;
+  padding: 15px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid #c0d9e7;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.signup-container input:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+}
+
+/* --- 입력 + 버튼 그룹 스타일 --- */
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 450px; /* 너비를 다른 요소들과 통일 */
+  max-width: 90%;
+}
+
+.input-group input {
+  flex-grow: 1;
+  width: auto;
+}
+
+.check-btn {
+  padding: 0 20px;
+  font-size: 0.95rem;
+  color: #1976d2;
+  background-color: white;
+  border: 1px solid #1976d2;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  height: 52px; /* 입력창 높이와 맞춤 */
+  box-sizing: border-box;
+}
+
+.check-btn:hover {
+  background-color: #1976d2;
+  color: white;
+}
+
+/* 메시지 스타일 (아이디 중복, 비밀번호 일치 등) */
+.message {
+  width: 450px;
+  max-width: 90%;
+  text-align: left;
+  font-size: 0.9rem;
+  color: #1976d2; /* 기본 파란색 */
+  margin-top: -10px; /* 위 요소와의 간격 줄임 */
+  margin-bottom: 5px; /* 아래 요소와의 간격 */
+}
+
+/* 비밀번호 불일치 시 빨간색 */
+.message:not(:empty):not(:contains("일치합니다")):not(:contains("사용 가능")) {
+  color: #d32f2f;
+}
+
+/* 메인 버튼 (회원가입) */
+.primary-btn {
+  width: 450px;
+  max-width: 90%;
+  background-color: #1976d2;
+  color: white;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.2s, transform 0.1s;
+  box-shadow: 0 4px 10px rgba(25, 118, 210, 0.2);
+}
+
+.primary-btn:hover {
+  background-color: #125ca1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(25, 118, 210, 0.3);
+}
+
+/* 링크 스타일 */
+.link-group {
+  display: flex;
+  gap: 25px;
+  margin-top: 15px;
+}
+
+.link-text {
+  color: #667e8a;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link-text:hover {
+  color: #1976d2;
+  text-decoration: underline;
+}
+

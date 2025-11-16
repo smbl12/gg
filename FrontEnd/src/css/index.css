@@ -1,0 +1,49 @@
+/* =============== CSS Reset =============== */
+/* 모든 요소와 가상 요소의 box-sizing을 통일하여 계산을 쉽게 만듭니다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* body와 html의 기본 여백을 제거하고, 높이를 100%로 설정합니다. */
+html,
+body,
+#root { /* React 앱의 최상위 div 포함 */
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* =============== Page Layout =============== */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%; /* body/html 높이를 상속받아 전체 높이 차지 */
+}
+
+/* Navbar와 Footer 사이의 메인 콘텐츠 영역 */
+.page-container > .main-content {
+  /* 남은 수직 공간을 모두 차지하도록 설정 */
+  flex-grow: 1;
+
+  /* 내부 콘텐츠(Login, Landing 등)를 중앙에 배치 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+

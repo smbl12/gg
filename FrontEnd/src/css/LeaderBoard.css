@@ -1,0 +1,158 @@
+/* ----------------------------------------------------
+    LeaderBoard.css
+    ---------------------------------------------------- */
+
+.score-pane {
+    min-width: 330px;
+    max-width: 400px; 
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.scoreboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+/* 🚨 점수판 레이아웃: 4열 Grid */
+.score-item {
+    display: grid;
+    grid-template-columns: 0.5fr 1fr 0.8fr 0.8fr; /* 순위, 팀명, 현재점수, 총점수 */
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95rem;
+}
+
+.score-item.score-header {
+    font-weight: bold;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #1976d2; 
+    color: #1976d2;
+    font-size: 1rem;
+}
+
+.score-item:last-child {
+    border-bottom: none;
+}
+
+.score-item .rank-name {
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.score-item .team-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.current-score .score-item {
+    padding: 10px 5px;
+}
+
+.current-score .score-item.rank-1 {
+    background-color: #fff9c4;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.current-score-value, .total-score-value {
+    font-weight: 700;
+    color: #1976d2;
+    text-align: right;
+}
+
+/* --------------------
+    점수 수정 섹션 (Host-only) 
+    -------------------- */
+.score-update-section {
+    padding-top: 15px;
+    border-top: 1px dashed #ccc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+}
+
+.score-update-section select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* [NEW] +1점 부여 버튼 (팀 선택 바로 밑에 독립적으로 배치) */
+.quick-add-button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+.quick-add-button:hover:not(:disabled) {
+    opacity: 0.9;
+}
+.quick-add-button:disabled {
+    background-color: #ccc !important; /* 인라인 스타일보다 강하게 적용 */
+    color: #666 !important;
+    cursor: not-allowed;
+}
+
+/* [NEW] 점수 입력 및 수정 버튼 그룹 */
+.score-set-group {
+    display: flex;
+    gap: 10px;
+}
+
+/* [NEW] 입력 필드와 버튼 스타일 정의 */
+.score-input-field {
+    flex-grow: 1; 
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.score-set-button {
+    /* 버튼 너비를 고정하거나 입력 필드에 맞춰 유동적으로 */
+    width: 100px; /* 고정 너비 예시 */
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #1976d2; 
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+.score-set-button:hover:not(:disabled) {
+    background-color: #1565c0;
+}
+.score-set-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+
+/* 게임 종료 버튼 스타일 */
+.end-game-btn {
+    background-color: #e74c3c; 
+    color: white;
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px; 
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+.end-game-btn:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}
+.end-game-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}

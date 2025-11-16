@@ -1,0 +1,290 @@
+/* 기본 레이아웃 */
+.speed-write-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    background-color: #f7f9fc;
+    min-height: 100vh;
+}
+
+/* --------------------
+   왼쪽: 메인 게임 영역 (그리드 + 컨트롤)
+   -------------------- */
+.game-main-pane {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* 🚨 Gap 조정 */
+}
+
+/* 1. 상단 정보 바 */
+.top-info-bar {
+    display: flex;
+    gap: 30px;
+    padding: 10px 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.team-score-summary {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding-left: 10px;
+    border-left: 5px solid; /* 팀 색상 표시 */
+}
+
+.score-value {
+    margin-left: 8px;
+    font-weight: 700;
+}
+
+/* 🚨 [NEW] Host 상단 설정 변경 버튼 Wrapper */
+.host-actions-top {
+    width: 100%;
+    max-width: 700px;
+    text-align: right;
+}
+
+.settings-change-btn {
+    padding: 8px 15px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.settings-change-btn:hover { background-color: #2980b9; }
+
+
+/* 🚨 [MOVED] 게임 상태/크기 표시 */
+.question-display {
+    color: #1976d2;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+/* 2. 단어 그리드 컨테이너 */
+.word-grid-container {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size), 1fr);
+    grid-template-rows: repeat(var(--grid-size), 1fr);
+    gap: 2px; /* 셀 간의 좁은 간격 */
+    width: 700px; /* 그리드 전체 크기 고정 */
+    height: 700px;
+    background-color: #ccc; /* 그리드 배경 */
+    border: 5px solid #2c3e50;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.grid-cell {
+    /* 🚨 셀 기본 스타일 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f0f0;
+    color: #333;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid #ddd;
+    cursor: default; 
+    transition: background-color 0.1s;
+    user-select: none;
+}
+
+.grid-cell.owned {
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+
+/* 3. 현재 단어 및 입력 필드 컨트롤 패널 */
+.word-control-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 700px;
+    margin-top: 15px; /* 그리드와의 간격 */
+}
+
+/* 🆕 상태 메시지 스타일 */
+.status-message {
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0;
+    padding: 5px 0;
+    min-height: 20px; /* 메시지가 없을 때 공간 확보 */
+}
+
+.status-message.error {
+    color: #e74c3c; /* 빨간색 */
+}
+
+.status-message.success {
+    color: #28a745; /* 초록색 */
+}
+
+.status-message.info {
+    color: #3498db; /* 파란색 */
+}
+
+
+.player-input-area {
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+    gap: 10px;
+}
+
+.player-input-area input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.player-input-area .submit-btn {
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.skip-request-btn {
+    background-color: #f39c12;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Host action buttons */
+.host-action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.host-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.host-btn.end-game { background-color: #e74c3c; width: 100%; }
+
+
+/* --------------------
+   오른쪽: 리더보드 (LeaderBoard.jsx)
+   -------------------- */
+.leaderboard-pane-wrapper {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* --------------------
+   SETUP MODAL STYLES (SpeedWrite 전용 설정 모달)
+   -------------------- */
+.speed-write-setup-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.setup-panel {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    text-align: center;
+}
+
+.setup-panel h2 {
+    color: #1976d2;
+    margin-bottom: 25px;
+}
+
+.setting-group-modal {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.setting-group-modal label {
+    font-weight: bold;
+    color: #333;
+}
+
+.toggle-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.toggle-button {
+    padding: 8px 12px;
+    border: 1px solid #c0d9e7;
+    border-radius: 6px;
+    background-color: white;
+    color: #667e8a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-grow: 1;
+}
+
+.toggle-button.active {
+    background-color: #1976d2;
+    color: white;
+    border-color: #1976d2;
+}
+
+.input-with-buttons {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    align-items: center;
+}
+
+.start-game-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+}

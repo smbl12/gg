@@ -1,0 +1,129 @@
+/* 컨테이너 */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* height: 80vh;  이 부분은 삭제하거나 주석 처리하세요 */
+  flex: 1; /* 남은 공간을 모두 채우도록 설정 */
+  background-color: #e0f7ff;
+  gap: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* 제목 */
+.login-container h2 {
+  font-size: 2.2rem; /* 제목 크기 약간 키움 */
+  color: #2c3e50; /* 진한 회색으로 가독성 높임 */
+  margin-bottom: 15px; /* 제목 아래 간격 */
+  font-weight: 700; /* 글씨 굵기 강조 */
+}
+
+/* 모든 입력창 (공통 스타일) */
+.login-container input {
+  width: 450px; /* 폭 유지 */
+  max-width: 90%; /* 반응형 고려 최대 너비 설정 */
+  padding: 15px; /* 패딩 약간 늘림 */
+  font-size: 1rem; /* 글씨 크기 약간 줄여서 깔끔하게 */
+  border-radius: 10px;
+  border: 1px solid #c0d9e7; /* 하늘색 테마에 어울리는 연한 테두리 */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* 은은한 그림자 */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: #1976d2; /* 포커스 시 테마 색상 강조 */
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2); /* 포커스 시 은은한 아웃라인 */
+}
+
+
+/* 이메일 입력 + 인증 버튼 그룹 */
+.email-verification-group {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* 간격 유지 */
+  width: 480px;
+  max-width: 90%;
+}
+
+/* 그룹 내의 이메일 입력창 */
+.email-verification-group input {
+  flex-grow: 1; /* 남는 공간을 모두 차지 */
+  width: auto; /* flex 아이템이므로 width: 100% 대신 auto */
+}
+
+/* 인증코드 발송 버튼 */
+.send-code-btn {
+  padding: 15px 20px; /* 패딩 조정: 높이를 입력창과 맞추고 좌우 여백 확보 */
+  font-size: 0.95rem; /* 글씨 크기 약간 줄임 */
+  color: #1976d2; /* 테마 색상과 맞춘 파란색 텍스트 */
+  background-color: white;
+  border: 1px solid #1976d2;
+  border-radius: 10px; /* 입력창과 동일한 둥근 모서리 */
+  cursor: pointer;
+  font-weight: bold;
+  white-space: nowrap; /* 텍스트 줄바꿈 방지 */
+  transition: all 0.2s;
+  flex-shrink: 0; /* 버튼이 줄어들지 않도록 설정 */
+  height: 50px; /* 입력창과 높이 맞추기 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.send-code-btn:hover {
+  background-color: #1976d2; /* 호버 시 배경색 변경 */
+  color: white; /* 호버 시 텍스트 색상 변경 */
+  border-color: #125ca1;
+}
+
+
+/* 메인 버튼 (로그인) */
+.primary-btn {
+  width: 450px;
+  max-width: 90%;
+  background-color: #1976d2;
+  color: white;
+  padding: 15px; /* 패딩 약간 늘림 */
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px; /* 입력창과 동일한 둥근 모서리 */
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  box-shadow: 0 4px 10px rgba(25, 118, 210, 0.2); /* 버튼에도 그림자 추가 */
+}
+
+.primary-btn:hover {
+  background-color: #125ca1;
+  transform: translateY(-px); /* 약간의 호버 효과 */
+  box-shadow: 0 6px 15px rgba(25, 118, 210, 0.3);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(25, 118, 210, 0.2);
+}
+
+
+/* 링크 스타일 */
+.link-group {
+  display: flex;
+  gap: 25px; /* 링크 간 간격 약간 늘림 */
+  margin-top: 10px; /* 링크 그룹 위 간격 */
+}
+
+.link-text {
+  color: #667e8a; /* 조금 더 부드러운 회색 */
+  font-size: 0.95rem; /* 글씨 크기 약간 줄임 */
+  cursor: pointer;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.link-text:hover {
+  color: #1976d2;
+  text-decoration: underline;
+}
+

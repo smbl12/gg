@@ -1,0 +1,153 @@
+/* 모달 오버레이 및 기본 콘텐츠 스타일 */
+.minigame-modal-content {
+    width: 1200px !important; 
+    max-width: 95%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 700px;
+    overflow: visible;
+}
+
+.minigame-modal-content h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* --- 1. 게임 선택 뷰 (Carousel) --- */
+.game-selection-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.game-carousel {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+    position: relative;
+    padding: 0 50px;
+}
+
+.carousel-window {
+    width: 950px; 
+    height: 500px;
+    overflow: hidden; 
+    display: flex;
+    align-items: center;
+    perspective: 2000px; /* 3D 효과를 위한 원근감 */
+}
+
+.carousel-track {
+    display: flex;
+    align-items: center;
+    /* gap 대신 margin으로 겹침을 제어합니다. */
+}
+
+/* ✅ 핵심 수정: 모든 게임 카드 스타일 */
+.game-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 420px;
+    height: 400px; 
+    padding: 20px;
+    background: #f7f7f7;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.4s ease-in-out;
+    flex-shrink: 0;
+    position: relative;
+    margin-right: -120px; /* 카드를 겹치게 만듭니다. */
+    
+    /* 기본적으로 왼쪽 측면 카드 스타일 적용 (scale 제거) */
+    opacity: 0.4;
+    transform: rotateY(-35deg);
+    z-index: 5;
+}
+
+/* ✅ 핵심 수정: 중앙 카드의 다음에 오는 모든 형제 카드들 (오른쪽 측면, scale 제거) */
+.game-card.center ~ .game-card {
+    transform: rotateY(35deg);
+}
+
+/* ✅ 핵심 수정: 중앙 카드 스타일 */
+.game-card.center {
+    opacity: 1;
+    transform: scale(1.15) rotateY(0deg); /* 중앙 카드는 정면을 보도록 Y축 회전 0 */
+    z-index: 10;
+    border: 3px solid #1976d2;
+    box-shadow: 0 8px 20px rgba(25, 118, 210, 0.35);
+}
+
+.game-image-placeholder {
+    width: 100%;
+    height: 60%;
+    background-color: #e0f7ff;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.game-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 캐러셀 화살표 버튼 */
+.carousel-arrow {
+    background: rgba(255, 255, 255, 0.9); 
+    border: 1px solid #ddd;
+    font-size: 2rem;
+    color: #34495e;
+    cursor: pointer;
+    padding: 10px 15px;
+    transition: all 0.2s;
+    z-index: 20;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.carousel-arrow.left { left: 0; }
+.carousel-arrow.right { right: 0; }
+.carousel-arrow:hover { color: #1976d2; background-color: white; transform: translateY(-50%) scale(1.1); }
+.carousel-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.select-game-btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* --- 2. 상세 설정 뷰 --- */
+.detail-setting-view { display: flex; gap: 30px; width: 100%; margin-top: 20px; flex-grow: 1;}
+.detail-left-pane { flex: 2; display: flex; flex-direction: column; gap: 20px; }
+.detail-right-pane { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; background: #f0f8ff; border-radius: 10px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05); }
+.detail-right-pane h4 { font-size: 1.1rem; color: #1976d2; margin: 0 0 10px 0; }
+.detail-right-pane p { font-size: 0.95rem; color: #666; line-height: 1.5; margin: 0; }
+.selected-game-summary { display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 15px; border-radius: 10px; background: #fff; border: 1px solid #1976d2; text-align: center; }
+.selected-game-summary .game-image-placeholder { width: 100px; height: 100px; margin-bottom: 0; }
+.selected-game-summary .game-name { font-size: 1.4rem; font-weight: bold; }
+.detailed-settings-box { padding: 20px; border-radius: 10px; background: #f7f7f7; flex-grow: 1; }
+.detailed-settings-box h4 { font-size: 1.2rem; margin: 0 0 15px 0; color: #333; }
+.setting-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+.action-buttons-bottom { display: flex; gap: 15px; padding-top: 20px; border-top: 1px solid #ddd; margin-top: auto; }
+.cancel-btn, .save-btn { flex: 1; padding: 12px; border-radius: 8px; font-size: 1.0rem; font-weight: bold; cursor: pointer; transition: background-color 0.2s; border: none; }
+.cancel-btn { background: #eee; color: #555; }
+.cancel-btn:hover { background: #ddd; }
+.save-btn { background: #1976d2; color: white; }
+.save-btn:disabled { background: #ccc; cursor: not-allowed; }
+.save-btn:hover:not(:disabled) { background: #125ca1; }
+

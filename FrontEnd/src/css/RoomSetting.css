@@ -1,0 +1,261 @@
+/* Container for all setting sections */
+.room-setting-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100%;
+}
+
+.room-setting-container h3 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+/* Styles for the accordion wrapper */
+.settings-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Common Section Styles */
+.setting-section {
+    background-color: #f0f8ff;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #e0f7ff;
+}
+
+.setting-section.active {
+    background-color: white;
+    border-color: #1976d2;
+    box-shadow: 0 4px 10px rgba(25, 118, 210, 0.2);
+}
+
+/* Header for each section */
+.setting-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #667e8a;
+    background-color: #f0f8ff;
+    transition: all 0.2s ease;
+}
+
+.setting-header:hover {
+    background-color: #e6f3ff;
+}
+
+.setting-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #667e8a;
+    transition: color 0.2s ease;
+}
+
+.setting-header.active {
+    background-color: #1976d2;
+    color: white;
+}
+
+.setting-header.active h4 {
+    color: white;
+}
+
+/* Content Wrapper for sliding effect */
+.setting-content-wrapper {
+    max-height: 0;
+    transition: max-height 0.4s ease-in-out;
+    overflow: hidden;
+}
+
+.setting-section.active .setting-content-wrapper {
+    max-height: 500px;
+}
+
+.setting-content {
+    padding: 0 15px 20px;
+}
+
+/* Common form group styles */
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.setting-group label {
+    font-size: 0.95rem;
+    padding-top: 10px;
+    color: #555;
+    font-weight: bold;
+}
+
+/* 🚨 Block 1: 모든 입력/표시 박스 (Wide, Full Width) */
+.setting-group select, .setting-group input, .room-title-display, .setting-group .room-code {
+    padding: 12px;
+    border: 1px solid #c0d9e7;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #f0f8ff;
+    color: #333;
+    box-sizing: border-box;
+    
+    width: 100%; 
+    margin: 0; 
+    text-align: left;
+}
+
+.setting-group input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.setting-group input[type="number"]::-webkit-inner-spin-button, 
+.setting-group input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.setting-group .room-code {
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #1976d2;
+    text-align: center; /* 방 코드 텍스트만 중앙 정렬 유지 */
+}
+
+/* 🚨 Block 2: Player Count Box (Wide Container, Internal Compact Content) */
+.player-count-input, .player-count {
+    /* 🆕 Full Width 유지 */
+    width: 100%; 
+    margin: 0; 
+    
+    /* 내부 Flex 설정 */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* 🆕 내용물 왼쪽 정렬 */
+    gap: 5px;
+    
+    /* 🆕 Offset 추가 (들여쓰기) */
+    padding: 12px;
+    padding-left: 20px; 
+    
+    /* 공통 스타일 오버라이드 */
+    border: 1px solid #c0d9e7;
+    border-radius: 8px;
+    background-color: #f0f8ff;
+}
+
+/* 🚨 수정: Max Players Select 크기 조정 및 정렬 */
+.player-count-input .max-players-select {
+    flex: none; /* 너비 제한 */
+    width: 80px; 
+    border: none;
+    background: none;
+    padding: 0;
+    text-align: center; 
+    font-size: 1rem;
+    vertical-align: middle; 
+    color: #333;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.player-count-input span {
+    color: #333;
+    padding-bottom: 3.5px;
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+/* 🆕 리더보드 미리보기 스타일 */
+.leaderboard-preview-container .scoreboard-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    background-color: white; /* 아코디언 배경과 구분 */
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+    border: 1px solid #e0f0f8;
+}
+
+/* 🚨 수정: 3열 Grid로 변경 (순위, 팀 이름, 총 점수) */
+.scoreboard-preview .score-item {
+    display: grid;
+    grid-template-columns: 0.5fr 1.5fr 1fr; /* 순위, 팀 이름, 총 점수 */
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.85rem;
+}
+
+.scoreboard-preview .score-item.score-header {
+    font-weight: bold;
+    color: #1976d2;
+    background-color: #f0f8ff;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1976d2;
+}
+
+.scoreboard-preview .rank-name { text-align: center; }
+/* total-score-value만 남음 */
+.scoreboard-preview .total-score-value { text-align: center; font-weight: 600; } 
+
+.scoreboard-preview .score-item.rank-1 {
+    background-color: #fff9c4; /* 1등 배경 */
+}
+
+
+/* Button Group */
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #c0d9e7;
+}
+
+.start-btn, .end-recreation-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.start-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.end-recreation-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* Hover effects */
+.start-btn:hover:not(:disabled) {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.start-btn:disabled {
+    background-color: #aeb4b9; 
+    cursor: not-allowed;
+    transform: translateY(0);
+}
+
+.end-recreation-btn:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}

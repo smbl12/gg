@@ -1,0 +1,128 @@
+/* 푸터 전체 컨테이너 */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%; /* 상하 15px, 좌우 5% 여백 */
+  height: 80px;
+  background-color: #004d40; /* 진한 청록색 배경 */
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+  /* position: fixed;  화면 하단에 고정 (이 줄을 삭제하거나 주석 처리) */
+  /* bottom: 0; */
+  /* left: 0; */
+  /* z-index: 1000; */
+  position: relative; /* 문서 흐름에 맞게 위치하도록 변경 */
+  /* 필요한 경우, 최하단에 위치시키기 위해 margin-top을 추가할 수 있습니다. */
+  margin-top: auto;
+}
+
+/* 왼쪽: 뮤직 플레이어 */
+.music-player {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* 볼륨 조절 영역 */
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.volume-icon {
+  font-size: 1.2rem;
+  color: #b2dfdb; /* 연한 청록색 아이콘 */
+  cursor: pointer; /* 클릭 가능하도록 커서 변경 */
+  transition: color 0.2s, transform 0.2s; /* 부드러운 전환 효과 추가 */
+}
+
+/* 아이콘 호버 효과 */
+.volume-icon:hover {
+  color: white; /* 호버 시 흰색으로 변경 */
+  transform: scale(1.1); /* 약간 확대되는 효과 */
+}
+
+/* 볼륨 슬라이더 스타일 */
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 150px;
+  height: 5px;
+  background: #00695c; /* 배경보다 살짝 밝은 청록색 */
+  border-radius: 5px;
+  outline: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.volume-slider:hover {
+  opacity: 1;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: white; /* 흰색 핸들 */
+  border-radius: 50%;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* 노래 선택 영역 */
+.song-selection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selection-title {
+  font-size: 0.9rem;
+  color: #b2dfdb; /* 연한 청록색 */
+  font-weight: 500;
+}
+
+.song-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  border: 1px solid #b2dfdb; /* 연한 청록색 테두리 */
+  background-color: transparent;
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.song-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* 호버 시 반투명 흰색 배경 */
+  border-color: white;
+}
+
+/* 선택된 노래 버튼 */
+.song-btn.active {
+  background-color: white; /* 흰색 배경 */
+  border-color: white;
+  color: #004d40; /* 진한 청록색 텍스트 */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 오른쪽: 팀 정보 */
+.team-info p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #e0e0e0;
+}
